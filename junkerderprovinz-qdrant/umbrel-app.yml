@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: junkerderprovinz-qdrant
+category: developer
+name: Qdrant
+version: 1.20.2
+tagline: The vector database for RAG and semantic search, on the official image with storage and snapshots in appdata and a field for an API key.
+icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-qdrant/icon.png
+description: 'Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds, so RAG pipelines can look up their context there and AI agents can keep their memory in it. The API key is the password Umbrel shows next to the app. Clients send it in the api-key header, and the dashboard asks for it once.
+
+
+  Besides the web interface it listens on: gRPC on port 35211.'
+developer: Qdrant
+website: https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md
+dependencies: []
+repo: https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md
+support: https://github.com/junkerderprovinz/unraid-apps/issues
+port: 35140
+gallery: []
+path: /dashboard
+defaultUsername: ''
+defaultPassword: ''
+submitter: Junker der Provinz
+submission: https://github.com/junkerderprovinz/umbrel-apps
+deterministicPassword: true

@@ -1,0 +1,27 @@
+version: '3.7'
+services:
+  app_proxy:
+    environment:
+      APP_HOST: junkerderprovinz-qdrant_qdrant_1
+      APP_PORT: '6333'
+      PROXY_AUTH_ADD: 'false'
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: on-failure
+    volumes:
+    - ${APP_DATA_DIR}/data/storage:/qdrant/storage
+    - ${APP_DATA_DIR}/data/snapshots:/qdrant/snapshots
+    environment:
+      QDRANT__TELEMETRY_DISABLED: 'true'
+      QDRANT__SERVICE__API_KEY: ${APP_PASSWORD}
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: Qdrant
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png
+      homepage.description: Vector database for semantic search
+      glance.name: Qdrant
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png
+      glance.description: Vector database for semantic search
+    ports:
+    - 35211:6334

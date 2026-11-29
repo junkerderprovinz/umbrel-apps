@@ -171,6 +171,15 @@
     "web_port": 3000,
     "paths": {"/storage": "${UMBREL_ROOT}/data/storage"}
   },
+  "qdrant": {
+    "port": 35140,
+    "category": "developer",
+    "developer": "Qdrant",
+    "auth": false,
+    "host_ports": {"6334": 35211},
+    "env": {"QDRANT__SERVICE__API_KEY": "${APP_PASSWORD}"},
+    "description": "Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds, so RAG pipelines can look up their context there and AI agents can keep their memory in it. The API key is the password Umbrel shows next to the app. Clients send it in the api-key header, and the dashboard asks for it once."
+  },
   "rustdesk": {
     "port": 35135,
     "category": "networking",
