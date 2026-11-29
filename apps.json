@@ -261,6 +261,12 @@
     "port": 35120,
     "category": "media"
   },
+  "trialyard": {
+    "port": 35143,
+    "category": "developer",
+    "web_port": 3000,
+    "host_ports": {"8080": 35216, "80": 35217}
+  },
   "vectorcraft": {
     "port": 35133,
     "category": "media",

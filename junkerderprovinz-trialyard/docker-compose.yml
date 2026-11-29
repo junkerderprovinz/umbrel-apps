@@ -1,0 +1,34 @@
+version: '3.7'
+services:
+  app_proxy:
+    environment:
+      APP_HOST: junkerderprovinz-trialyard_trialyard_1
+      APP_PORT: '3000'
+  trialyard:
+    image: ghcr.io/junkerderprovinz/trialyard:latest
+    restart: on-failure
+    privileged: true
+    shm_size: 1gb
+    volumes:
+    - ${APP_DATA_DIR}/data/config:/config
+    environment:
+      TESTBANK_DOMAIN: test.localhost
+      TESTBANK_SCHEME: http
+      TESTBANK_MAX_AGE: 48h
+      KEYBOARD_LAYOUT: us
+      TZ: Europe/Vienna
+      PUID: '1000'
+      PGID: '1000'
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: TrialYard
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png
+      homepage.description: Test desktop and preview bank
+      glance.name: TrialYard
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png
+      glance.description: Test desktop and preview bank
+    ports:
+    - 35216:8080
+    - 35217:80
