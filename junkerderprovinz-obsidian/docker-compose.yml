@@ -1,0 +1,30 @@
+version: '3.7'
+services:
+  app_proxy:
+    environment:
+      APP_HOST: junkerderprovinz-obsidian_obsidian_1
+      APP_PORT: '3000'
+  obsidian:
+    image: junkerderprovinz/obsidian:latest
+    restart: on-failure
+    shm_size: 1gb
+    volumes:
+    - ${APP_DATA_DIR}/data:/config
+    environment:
+      LIVESYNC_COUCHDB_DATABASE: obsidian
+      TZ: Europe/Vienna
+      PUID: '1000'
+      PGID: '1000'
+      UMASK: '022'
+    labels:
+      homepage.href: ''
+      homepage.group: Productivity
+      homepage.name: Obsidian
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
+      homepage.description: Notes app on a web desktop
+      glance.name: Obsidian
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
+      glance.description: Notes app on a web desktop
+    ports:
+    - 35211:27123
+    - 35212:27124

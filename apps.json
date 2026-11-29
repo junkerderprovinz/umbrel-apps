@@ -150,6 +150,13 @@
     "web_port": 3000,
     "paths": {"/storage": "${UMBREL_ROOT}/data/storage"}
   },
+  "obsidian": {
+    "port": 35140,
+    "category": "files",
+    "developer": "Dynalist Inc.",
+    "web_port": 3000,
+    "host_ports": {"27123": 35211, "27124": 35212}
+  },
   "pdfcraft": {
     "port": 35130,
     "category": "files",
