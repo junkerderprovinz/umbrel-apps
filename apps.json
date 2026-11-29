@@ -150,6 +150,13 @@
     "web_port": 3000,
     "paths": {"/storage": "${UMBREL_ROOT}/data/storage"}
   },
+  "milvus": {
+    "port": 35142,
+    "category": "developer",
+    "developer": "Milvus",
+    "host_ports": {"19530": 35215},
+    "description": "Milvus is a vector database built for large collections, from a few thousand to billions of embeddings. It runs as one container with embedded etcd and local storage. Sign-in is switched on: the user is root, and the password is the one Umbrel shows next to the app. Plan for at least 2 GB of RAM."
+  },
   "obsidian": {
     "port": 35141,
     "category": "files",

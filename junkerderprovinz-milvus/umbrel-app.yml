@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: junkerderprovinz-milvus
+category: developer
+name: Milvus
+version: 3.0.7
+tagline: The vector database for large collections, run as one container with embedded etcd and local storage, with sign-in on and everything in appdata.
+icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-milvus/icon.png
+description: 'Milvus is a vector database built for large collections, from a few thousand to billions of embeddings. It runs as one container with embedded etcd and local storage. Sign-in is switched on: the user is root, and the password is the one Umbrel shows next to the app. Plan for at least 2 GB of RAM.
+
+
+  Besides the web interface it listens on: API on port 35215.'
+developer: Milvus
+website: https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md
+dependencies: []
+repo: https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md
+support: https://github.com/junkerderprovinz/unraid-apps/issues
+port: 35142
+gallery: []
+path: /webui/
+defaultUsername: ''
+defaultPassword: ''
+submitter: Junker der Provinz
+submission: https://github.com/junkerderprovinz/umbrel-apps
+deterministicPassword: true
