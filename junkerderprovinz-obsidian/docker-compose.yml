@@ -26,5 +26,5 @@ services:
       glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png
       glance.description: Notes app on a web desktop
     ports:
-    - 35211:27123
-    - 35212:27124
+    - 35213:27123
+    - 35214:27124
