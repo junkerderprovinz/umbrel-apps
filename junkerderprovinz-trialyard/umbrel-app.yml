@@ -3,9 +3,9 @@ id: junkerderprovinz-trialyard
 category: developer
 name: TrialYard
 version: 1.1.4
-tagline: A permanent GPU-accelerated desktop that exists to be tested in, so no experiment ever needs a production container or the host.
+tagline: A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours.
 icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-trialyard/icon.png
-description: 'A permanent web desktop to test in, with a test bank beside it that runs your previews. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.
+description: 'A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.
 
 
   Besides the web interface it listens on: Test bank page on port 35216, Test bank gate on port 35217.'
