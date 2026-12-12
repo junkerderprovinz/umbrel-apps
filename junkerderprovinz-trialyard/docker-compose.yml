@@ -9,6 +9,7 @@ services:
     restart: on-failure
     privileged: true
     shm_size: 1gb
+    pids_limit: 4096
     volumes:
     - ${APP_DATA_DIR}/data/config:/config
     environment:

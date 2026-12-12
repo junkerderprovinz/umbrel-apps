@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/umbrel-apps/actions/workflows/generate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/umbrel-apps/generate.yml?branch=main&label=Generate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Generate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Apps-42-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Apps" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Apps-43-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Apps" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/umbrel-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/umbrel-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://umbrel.com/umbrelos"><img src="https://img.shields.io/badge/umbrelOS-Community%20store-5351F3?style=for-the-badge&logoColor=white" alt="umbrelOS community app store" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -318,6 +318,14 @@ Self-hosted GitHub Actions runners for several repositories of a personal accoun
 
 **[Milvus](https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/compose.yaml)<br>
 The vector database for large collections, run as one container with embedded etcd and local storage, with sign-in on and everything in appdata.
+
+<br clear="all">
+
+<a id="paperclip"></a>
+<img src=".github/readme-icons/paperclip.png" width="84" align="left" alt="Paperclip">
+
+**[Paperclip](https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/compose.yaml)<br>
+Runs AI agents such as Claude Code and Codex like a small company, with tickets, budgets, an org chart and a log of every run.
 
 <br clear="all">
 

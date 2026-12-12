@@ -164,6 +164,13 @@
     "web_port": 3000,
     "host_ports": {"27123": 35213, "27124": 35214}
   },
+  "paperclip": {
+    "port": 35144,
+    "category": "ai",
+    "developer": "Paperclip",
+    "auth": false,
+    "env": {"PAPERCLIP_PUBLIC_URL": "http://${DEVICE_DOMAIN_NAME}:35144", "BETTER_AUTH_SECRET": "${APP_SEED}", "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET": "${APP_SEED}"}
+  },
   "pdfcraft": {
     "port": 35130,
     "category": "files",

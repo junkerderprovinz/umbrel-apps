@@ -1,0 +1,30 @@
+version: '3.7'
+services:
+  app_proxy:
+    environment:
+      APP_HOST: junkerderprovinz-paperclip_paperclip_1
+      APP_PORT: '3100'
+      PROXY_AUTH_ADD: 'false'
+  paperclip:
+    image: ghcr.io/paperclipai/paperclip:latest
+    restart: on-failure
+    stop_grace_period: 90s
+    pids_limit: 2048
+    volumes:
+    - ${APP_DATA_DIR}/data:/paperclip
+    environment:
+      PAPERCLIP_PUBLIC_URL: http://${DEVICE_DOMAIN_NAME}:35144
+      BETTER_AUTH_SECRET: ${APP_SEED}
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: ${APP_SEED}
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: private
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_TELEMETRY_DISABLED: '1'
+    labels:
+      homepage.href: ''
+      homepage.group: Tools
+      homepage.name: Paperclip
+      homepage.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png
+      homepage.description: Tickets, budgets and an org chart for AI agents
+      glance.name: Paperclip
+      glance.icon: https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png
+      glance.description: Tickets, budgets and an org chart for AI agents
