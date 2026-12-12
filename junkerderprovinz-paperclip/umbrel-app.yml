@@ -5,7 +5,7 @@ name: Paperclip
 version: 2026.1207.0
 tagline: Runs AI agents such as Claude Code and Codex like a small company, with tickets, budgets, an org chart and a log of every run.
 icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-paperclip/icon.png
-description: Paperclip runs a team of AI agents like a small company. Each agent has a role, a manager and a monthly budget. Work arrives as tickets, every run lands in an activity log, and the dashboard shows what each agent is doing and what it has cost so far. Claude Code, Codex, OpenCode and Gemini CLI come preinstalled in the image, so an agent can use your subscription or an API key without any further setup. This is the official ghcr.io/paperclipai/paperclip image with its built-in database, on port 3100.
+description: 'Paperclip runs a team of AI agents like a small company. Each agent has a role, a manager and a monthly budget. Work arrives as tickets, every run lands in an activity log, and the dashboard shows what each agent is doing and what it has cost so far. Claude Code, Codex, OpenCode and Gemini CLI come preinstalled in the image, so an agent can use your subscription or an API key without any further setup. This is the official ghcr.io/paperclipai/paperclip image with its built-in database, on port 3100. Open it at http://umbrel.local:35144: Paperclip only accepts that address and answers an IP with "This hostname is not allowed". Then create your account right away and click Claim this instance.'
 developer: Paperclip
 website: https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/README.md
 dependencies: []
