@@ -24,6 +24,7 @@ services:
       OIDC_ENABLED: 'false'
       OIDC_PROVIDER_NAME: OIDC
       LOCAL_AUTH_ENABLED: 'true'
+      AGENTS_ENABLED: 'false'
       PUID: '1000'
       PGID: '1000'
     labels:
