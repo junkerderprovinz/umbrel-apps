@@ -7,6 +7,9 @@ data directory and writes the umbrel-app.yml manifest next to it.
 
     python tools/generate.py ../unraid-apps          write the app folders
     python tools/generate.py ../unraid-apps --check  fail if they are stale
+
+A pull request adds --changed with the files it changes, so only the apps it
+touches are checked against the registries.
 """
 
 import argparse
@@ -31,6 +34,9 @@ FEED_URL = "https://github.com/junkerderprovinz/unraid-apps"
 
 # Umbrel runs its apps as user 1000.
 SYSTEM_VALUES = {"PUID": "1000", "PGID": "1000"}
+
+# A change to one of these can change every app's files.
+SHARED = ("tools/", "apps.json", "README.md", ".github/workflows/generate.yml")
 
 MANIFESTS = ", ".join([
     "application/vnd.oci.image.index.v1+json",
@@ -199,6 +205,39 @@ def credential(key):
     return None
 
 
+def store_id(app, overrides):
+    # An app renamed after people installed it keeps its id, so Umbrel updates
+    # it in place and it keeps its data folder.
+    return overrides.get("id", f"{STORE}-{app}")
+
+
+def owners(apps):
+    """Map each app's folder and README icon to the app."""
+    paths = {}
+    for app, overrides in apps.items():
+        paths[store_id(app, overrides)] = app
+        paths[f".github/readme-icons/{app}.png"] = app
+    return paths
+
+
+def owner(path, paths):
+    return paths.get(path.split("/")[0]) or paths.get(path)
+
+
+def changed_apps(changed, paths):
+    """Return the apps the changed files belong to, or None if every app needs checking."""
+    picked = set()
+    for path in changed:
+        app = owner(path, paths)
+        if app:
+            picked.add(app)
+        elif path.startswith(SHARED + (f"{STORE}-", ".github/readme-icons/")):
+            # Shared inputs can change any app, and leftover files show up only in a full check.
+            return None
+    # Other files, such as the remaining workflows, never reach the store.
+    return picked
+
+
 def build(feed, gen_compose, app, overrides):
     xml = overrides.get("xml", f"{app}.xml")
     root = ET.parse(feed / app / xml).getroot()
@@ -212,9 +251,7 @@ def build(feed, gen_compose, app, overrides):
     # profile, which forbids mounts even with SYS_ADMIN.
     if "security_opt" in overrides:
         service["security_opt"] = overrides["security_opt"]
-    # An app renamed after people installed it keeps its id, so Umbrel updates
-    # it in place and it keeps its data folder.
-    app_id = overrides.get("id", f"{STORE}-{app}")
+    app_id = store_id(app, overrides)
 
     match = re.match(r"(https?)://\[IP\]:\[PORT:(\d+)\](.*)", (root.findtext("WebUI") or "").strip())
     if not match:
@@ -368,11 +405,15 @@ def readme(current, feed, apps):
     return re.sub(r"badge/Apps-\d+-", f"badge/Apps-{len(apps)}-", current)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Write the Umbrel app store from the Unraid templates.")
     parser.add_argument("feed", type=Path, help="checkout of junkerderprovinz/unraid-apps")
     parser.add_argument("--check", action="store_true", help="report stale files instead of writing")
-    args = parser.parse_args()
+    parser.add_argument("--changed", nargs="*", metavar="FILE",
+                        help="with --check, only check the apps these files belong to")
+    args = parser.parse_args(argv)
+    if args.changed is not None and not args.check:
+        parser.error("--changed needs --check")
 
     gen_compose = load_gen_compose(args.feed)
     apps = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
@@ -380,10 +421,20 @@ def main():
     if len(ports) != len(set(ports)):
         raise SystemExit("apps.json gives the same port twice")
 
+    # Upstream images and releases move between the nightly rebuilds, so a
+    # full check would fail a pull request for apps it never touched.
+    paths = owners(apps)
+    scope = None
+    if args.changed is not None:
+        scope = changed_apps(args.changed, paths)
+        print("checking " + ("every app" if scope is None else ", ".join(sorted(scope)) or "no app"), file=sys.stderr)
+
     # The icons are copied rather than linked, so the store holds everything
     # it shows and keeps working if unraid-apps moves.
     wanted, listed = {}, []
     for app, overrides in apps.items():
+        if scope is not None and app not in scope:
+            continue
         result = build(args.feed, gen_compose, app, overrides)
         if result is None:
             print(f"{app}: no web UI, skipped", file=sys.stderr)
@@ -400,9 +451,10 @@ def main():
         wanted[f".github/readme-icons/{app}.png"] = (
             args.feed / ".github" / "readme-icons" / f"{app}.png"
         ).read_bytes()
-    wanted["README.md"] = readme(
-        (ROOT / "README.md").read_text(encoding="utf-8"), args.feed, listed
-    ).encode("utf-8")
+    if scope is None:
+        wanted["README.md"] = readme(
+            (ROOT / "README.md").read_text(encoding="utf-8"), args.feed, listed
+        ).encode("utf-8")
 
     stale = []
     for name, content in wanted.items():
@@ -414,7 +466,10 @@ def main():
                 target.write_bytes(content)
     present = [p for d in ROOT.glob(f"{STORE}-*") for p in d.rglob("*") if p.is_file()]
     present += [p for p in (ROOT / ".github" / "readme-icons").glob("*") if p.is_file()]
-    removed = [p for p in sorted(p.relative_to(ROOT).as_posix() for p in present) if p not in wanted]
+    present = sorted(p.relative_to(ROOT).as_posix() for p in present)
+    if scope is not None:
+        present = [p for p in present if owner(p, paths) in scope]
+    removed = [p for p in present if p not in wanted]
     stale += removed
     if not args.check:
         for leftover in removed:
