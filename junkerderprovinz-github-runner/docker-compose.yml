@@ -18,6 +18,7 @@ services:
       RUN_AS_ROOT: 'true'
       DEREGISTER_ON_STOP: 'true'
       RETRY_SECONDS: '300'
+      FALLBACK_LABEL: fallback
     labels:
       homepage.group: Tools
       homepage.name: GitHub-Runner
