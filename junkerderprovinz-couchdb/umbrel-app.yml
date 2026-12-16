@@ -2,7 +2,7 @@ manifestVersion: 1
 id: junkerderprovinz-couchdb
 category: developer
 name: couchdb
-version: 3.5.3
+version: 3.5.4
 tagline: The HTTP/JSON document database behind Obsidian LiveSync, on the official 3.x image with data, config and CORS mapped so they survive a recreate or update.
 icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-couchdb/icon.png
 description: The HTTP/JSON document database behind Obsidian LiveSync, on the official 3.x image with data, config and CORS mapped so they survive a recreate or update.
