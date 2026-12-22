@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/umbrel-apps/actions/workflows/generate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/umbrel-apps/generate.yml?branch=main&label=Generate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Generate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Apps-43-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Apps" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Apps-44-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Apps" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/umbrel-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/umbrel-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://umbrel.com/umbrelos"><img src="https://img.shields.io/badge/umbrelOS-Community%20store-5351F3?style=for-the-badge&logoColor=white" alt="umbrelOS community app store" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -52,6 +52,14 @@ The most beautiful file manager you will ever run, and the only one you need: tw
 
 **[CastleParcel](https://github.com/junkerderprovinz/castleparcel#readme)** · [Docker compose](https://github.com/junkerderprovinz/castleparcel/blob/main/compose.yaml)<br>
 The big-file transfer site you know, on your own server and sealed: encrypted in your browser, with an optional owner sign-in, self-expiring share links, file requests and notes.
+
+<br clear="all">
+
+<a id="desktop-goose-unleashed"></a>
+<img src=".github/readme-icons/desktop-goose-unleashed.png" width="84" align="left" alt="Desktop Goose Unleashed">
+
+**[Desktop Goose Unleashed](https://github.com/junkerderprovinz/desktop-goose-unleashed#readme)** · [Docker compose](https://github.com/junkerderprovinz/desktop-goose-unleashed/blob/main/compose.yaml)<br>
+A very naughty goose and a very useful AI assistant. She steals your mouse pointer, then gets your tasks done. You pick the brain she runs on. Also available as a ghost.
 
 <br clear="all">
 

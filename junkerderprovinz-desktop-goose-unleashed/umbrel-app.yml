@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: junkerderprovinz-desktop-goose-unleashed
+category: ai
+name: Desktop-Goose-Unleashed
+version: 1.0.0
+tagline: A very naughty goose and a very useful AI assistant. She steals your mouse pointer, then gets your tasks done. You pick the brain she runs on. Also available as a ghost.
+icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-desktop-goose-unleashed/icon.png
+description: 'You know Desktop Goose? This one is smarter. And much, much naughtier. Lady Honk is your AI assistant. She struts across your browser, drags in memes, lays eggs and steals your mouse pointer. Click her, type what you need done, and she takes care of it. Before she changes a file or runs a command, she waits for your yes. A few brains can''t ask, and she tells you which ones before you connect them. If geese aren''t your thing, Sir Booh haunts the place instead.
+
+
+  She asks for the password Umbrel shows next to the app. You pick her brain. A cloud model or a local one such as Ollama only needs its key or address in her settings under Brain. Claude Code, Codex and the others that run in a terminal have to be in the container too. Open a shell there from a terminal on your Umbrel with docker exec -it -u 1000:1000 junkerderprovinz-desktop-goose-unleashed_desktop-goose-unleashed_1 bash, install the one you want with npm, sign in to it once and pick it under Brain. It survives updates.
+
+
+  This is an unofficial project and has no connection to Desktop Goose by samperson.'
+developer: Junker der Provinz
+website: https://github.com/junkerderprovinz/desktop-goose-unleashed
+dependencies: []
+repo: https://github.com/junkerderprovinz/desktop-goose-unleashed
+support: https://github.com/junkerderprovinz/desktop-goose-unleashed/issues
+port: 35145
+gallery: []
+path: /
+defaultUsername: ''
+defaultPassword: ''
+submitter: Junker der Provinz
+submission: https://github.com/junkerderprovinz/umbrel-apps
+deterministicPassword: true
