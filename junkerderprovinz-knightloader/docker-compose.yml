@@ -13,6 +13,8 @@ services:
     - ${UMBREL_ROOT}/data/storage/downloads:/data/downloads
     - ${APP_DATA_DIR}/data/user:/mnt/user
     environment:
+      PUID: '1000'
+      PGID: '1000'
       UMASK: '022'
     labels:
       homepage.href: ''
