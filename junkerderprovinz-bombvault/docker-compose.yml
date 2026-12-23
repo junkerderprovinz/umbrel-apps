@@ -14,13 +14,13 @@ services:
     - /var/run/docker.sock:/var/run/docker.sock
     environment:
       HTTP_ONLY: 'true'
-      APP_KEY: ${APP_SEED}
       HOST_SOURCE_ROOT: ${UMBREL_ROOT}
       LIBVIRT_HOST: 192.168.x.x
       LIBVIRT_SSH_PORT: '22'
       LIBVIRT_SSH_USER: root
       PLATFORM: generic
       DATA_ROOT_SEGMENTS: app-data
+      APP_KEY: ${APP_SEED}
     labels:
       homepage.href: ''
       homepage.group: Backup
