@@ -2,7 +2,7 @@ manifestVersion: 1
 id: junkerderprovinz-desktop-goose-unleashed
 category: ai
 name: Desktop-Goose-Unleashed
-version: 1.0.1
+version: 1.0.2
 tagline: A very naughty goose and a very useful AI assistant. She steals your mouse pointer, then gets your tasks done. You pick the brain she runs on. Also available as a ghost.
 icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-desktop-goose-unleashed/icon.png
 description: 'You know Desktop Goose? This one is smarter. And much, much naughtier. Lady Honk is your AI assistant. She struts across your browser, drags in memes, lays eggs and steals your mouse pointer. Click her, type what you need done, and she takes care of it. Before she changes a file or runs a command, she waits for your yes. A few brains can''t ask, and she tells you which ones before you connect them. If geese aren''t your thing, Sir Booh haunts the place instead.
