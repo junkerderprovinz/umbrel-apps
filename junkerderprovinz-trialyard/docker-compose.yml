@@ -5,7 +5,7 @@ services:
       APP_HOST: junkerderprovinz-trialyard_trialyard_1
       APP_PORT: '3000'
   trialyard:
-    image: ghcr.io/junkerderprovinz/trialyard:latest
+    image: junkerderprovinz/trialyard:latest
     restart: on-failure
     privileged: true
     shm_size: 1gb
