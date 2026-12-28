@@ -2,7 +2,7 @@ manifestVersion: 1
 id: junkerderprovinz-featherdrop
 category: files
 name: CastleParcel
-version: 2.3.0
+version: 2.3.1
 tagline: Send big files from your own server, encrypted in your browser and shared as a link that expires. Like the transfer site you know, only yours.
 icon: https://raw.githubusercontent.com/junkerderprovinz/umbrel-apps/main/junkerderprovinz-featherdrop/icon.png
 description: 'Send big files from your own server, end-to-end encrypted. CastleParcel works like the transfer sites everyone knows: drop one file or a whole batch, pick how long the link lives (plus an optional password or download limit), and share a short link or QR code. Every file is encrypted in the browser before it uploads, so the server only stores ciphertext and never sees your files, their names or the key. No size paywall, no one else''s cloud, no tracking.'
